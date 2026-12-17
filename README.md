@@ -32,36 +32,5 @@ It runs from a single **48 V DC** supply (a laptop-brick style or bench supply t
 - **ESD protection** on the audio inputs, so static from a cable doesn't kill the op-amps.
 - **The TPA3255's own safety features:** over-current, over-temperature, under-voltage and DC-on-speaker protection.
 
-There are two little status lights and a button:
 
-| Thing | What it means |
-|---|---|
-| Red LED | **Fault**: the chip shut itself down (short, overheating, bad supply). |
-| Yellow LED | **Clipping or getting hot**: turn it down a bit. |
-| Button | **Reset / mute**: hold it to mute, release it to clear a fault. |
-
-## The board itself
-
-| | |
-|---|---|
-| Size | **175 × 130 mm** |
-| Layers | 4 (top 2 oz, two inner 1 oz, bottom 2 oz copper), 1.6 mm thick |
-| Finish | ENIG (gold), green solder mask, white text |
-| Mounting | 4 × M3 holes in the corners |
-| Heatsink | **ATS-TI1OP-519-C1-R3**, the same one TI uses on its own TPA3255 evaluation board, held by 2 × M3 screws |
-
-Most of the PCB is solid ground copper, stitched between layers with lots of little vias. The noisy high-power parts are on one side of the board and the quiet audio input parts are on the other, so they don't interfere with each other.
-
----
-
-## What's in this repo
-
-```
-Amplifier.kicad_pro / .kicad_sch / .kicad_pcb   ← the KiCad project (open the .kicad_pro)
-Amplifier.pretty/            ← custom footprints I drew from datasheets (RCA jacks, heatsink)
-Amplifier.kicad_dru          ← extra design rules (e.g. wider spacing around 48 V copper)
-Amplifier-BOM.csv            ← full parts list from the schematic
-Amplifier-JLCPCB-BOM.csv     ← same list with real JLCPCB/LCSC part numbers and prices
-
-```
 
