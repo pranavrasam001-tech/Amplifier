@@ -1,0 +1,17 @@
+(version 1)
+
+# IPC-2221B Table 6-1, B2 (external conductor, uncoated, sea level-3050 m), 31-100 V: 0.6 mm.
+# Applies to 48 V class-D nets on outer layers. Inside the U4 (TPA3255, 0.635 mm pitch) and
+# U5 (LM5164) courtyards the IC's own pin pitch governs, as in TI's reference layouts.
+(rule "HV_48V_outer_spacing"
+	(layer outer)
+	(constraint clearance (min 0.6mm))
+	(condition "(A.hasNetclass('POWER_48V') || A.hasNetclass('SPEAKER') || A.NetName == 'Net-(U5-SW)' || A.NetName == 'Net-(U5-BST)' || A.NetName == 'Net-(U4A-BST_A)' || A.NetName == 'Net-(U4A-BST_B)' || A.NetName == 'Net-(U4B-BST_C)' || A.NetName == 'Net-(U4B-BST_D)') && A.NetName != B.NetName && !A.intersectsCourtyard('U4') && !B.intersectsCourtyard('U4') && !A.intersectsCourtyard('U5') && !B.intersectsCourtyard('U5')"))
+
+# Inner layers (IPC-2221B B1, 31-100 V): 0.1 mm, already below the 0.2 mm global minimum.
+
+# Bootstrap capacitor pairs (C44-C47: BST_x <-> OUT_x; C72: LM5164 BST <-> SW) see only the gate-drive
+# voltage (~12 V / ~5 V) between their pads, not 48 V, so the default clearance applies to these pairs.
+(rule "bootstrap_pairs_low_voltage"
+	(constraint clearance (min 0.2mm))
+	(condition "(A.NetName == 'Net-(U5-BST)' && B.NetName == 'Net-(U5-SW)') || (B.NetName == 'Net-(U5-BST)' && A.NetName == 'Net-(U5-SW)') || (A.NetName == 'Net-(U4A-BST_A)' && B.NetName == 'OUT_A') || (B.NetName == 'Net-(U4A-BST_A)' && A.NetName == 'OUT_A') || (A.NetName == 'Net-(U4A-BST_B)' && B.NetName == 'OUT_B') || (B.NetName == 'Net-(U4A-BST_B)' && A.NetName == 'OUT_B') || (A.NetName == 'Net-(U4B-BST_C)' && B.NetName == 'OUT_C') || (B.NetName == 'Net-(U4B-BST_C)' && A.NetName == 'OUT_C') || (A.NetName == 'Net-(U4B-BST_D)' && B.NetName == 'OUT_D') || (B.NetName == 'Net-(U4B-BST_D)' && A.NetName == 'OUT_D')"))
