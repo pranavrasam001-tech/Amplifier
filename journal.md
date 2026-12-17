@@ -34,7 +34,7 @@ It was a simple part but it felt good to see the music path starting to take sha
 ------
 
 # date:16/12
-# time spent:1.5hr
+# time spent:1.35hr
 ## description:
 Now I added the volume knob, a double knob that turns left and right down together
 After the knob the music goes into two small op amp chips
@@ -52,7 +52,7 @@ This part took a while because I had to copy it for both channels and check ever
 ------
 
 # date:16/12
-# time spent:1.5hr
+# time spent:1.65hr
 ## description:
 Now was the big day because I added the main amp chip, the TPA3255
 This chip does all the heavy work of driving the speakers
@@ -85,7 +85,7 @@ At the end I added two screw terminals so the speaker wires can be connected eas
 ------
 
 # date:16/12
-# time spent:0.5hr
+# time spent:0.3hr
 ## description:
 Now I added a few small things that make the amp easier to use
 There is a red light that turns on if the amp stops because of a problem
@@ -119,7 +119,7 @@ With this done the whole schematic was complete and I was ready to start the PCB
 ------
 
 # date:17/12
-# time spent:0.5hr
+# time spent:0.3hr
 ## description:
 Today I moved from the schematic to the PCB
 When I brought all the parts in they landed in one big messy pile
@@ -133,7 +133,7 @@ I started by thinking about where the noisy power parts and the quiet music part
 ------
 
 # date:17/12
-# time spent:1.5hr
+# time spent:1.43hr
 ## description:
 Now I started placing the parts in small groups
 I lined up the four output coils and their capacitors in a neat row next to the speaker connectors
@@ -151,7 +151,7 @@ Working group by group made the board much easier to handle
 ------
 
 # date:17/12
-# time spent:1hr
+# time spent:1.25hr
 ## description:
 Now I put all the groups together on the full board
 The music inputs went on the left side and the power and speaker parts went on the right side
@@ -164,7 +164,7 @@ All the parts were in place and only the thin guide lines were left to turn into
 ------
 
 # date:17/12
-# time spent:3hr
+# time spent:2.89hr
 ## description:
 Now I drew the actual copper wires between the parts
 The power and speaker wires carry a lot of current so I made them really thick
